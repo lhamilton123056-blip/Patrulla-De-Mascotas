@@ -48,3 +48,67 @@ app.register_blueprint(estados_inserts)
 
 
 socketio.init_app(app) 
+
+# aqui hiba lo del administrador
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      
+#                                                       LOGIN PROGRAMADO
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+      if request.method == 'POST':
+        email = request.form['email']
+        contraseña = request.form['contraseña']
+        print("----------------------------------se recibieron los datos------------------------")
+        conn = conectpymy()
+        cursor = conn.cursor()
+        try:
+            cursor.execute('select id_usuario, email, contraseña, nombre from cuenta where email = %s and contraseña =  %s', (email, contraseña))
+
+            user = cursor.fetchone()
+            if user and user[1] == "AdministradorPDM@gmail.com":
+                if user[2] == "adminpdm15102024!!5":  # Aquí debes validar si la contraseña es correcta
+                    print("@@@@@@@@@@@@@@@@@ Se capturó el admin correctamente @@@@@@@@@@@@@@@@@")
+                    print(f"Email: {user[1]}, Contraseña: {user[2]}")
+                return redirect(url_for('admin_bp.menu_admin'))
+
+
+
+            if user and user[2] == contraseña:
+                print("############################### login exitoso #####################")
+                session['id_usuario'] = user[0]
+                print(f"ID de usuario almacenado en sesion: {session['id_usuario']}")
+                session ['nom_us'] = user[3]
+                print(f"Nombre de usuario: {session['nom_us']}")
+                return redirect(url_for('inicio'))
+            if 'id_usuario' not in session:
+                return redirect(url_for('login'))
+            else:
+                mensaje_err = "Email o contraseña incorrectos"
+                print("###################### Email o contraseña incorrectos ##############################")
+                return render_template('paginas_usuario/login.html', error = mensaje_err, email = email, contraseña = contraseña)
+
+        except Exception as e:
+            print("Error al iniciar sesion", e)
+            error_log = "Error al iniciar sesion", e
+            return render_template('paginas_usuario/login.html', error = error_log)
+
+        finally:
+            cursor.close()
+            conn.close()
+
+
+
+      return render_template('paginas_usuario/login.html')
+  
+  
+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+# http://127.0.0.1:5500  para ir rápido y solo copiar y pegar xdxd
+if __name__ == "__main__":
+    socketio.run(app, host='127.0.0.1', port=5500, debug=True)
+    #app.run(host='127.0.0.1', port=5500, debug=True)
+
+
+#     @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -InputFormat None -ExecutionPolicy Bypass -Command "iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))" && SET "PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin"
+#     choco install wkhtmltopdf
+#     pip install pdfkit
