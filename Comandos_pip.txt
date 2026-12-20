@@ -1,0 +1,9 @@
+pip install gevent
+pip install flask_socketio
+pip install jsonify
+pip install gevent-websocket
+pip install pdfkit
+pip install reportlab
+pip install flask_bcrypt
+pip install pymysql
+pip install flask   (este creo que no es obligatorio, pero para subirlo a pythonanywhere lo ocupe)
