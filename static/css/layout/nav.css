@@ -105,3 +105,60 @@ body {
     display: none;
     cursor: pointer;
 }
+
+.menu i{
+    width: 45px;
+    height: 35px;
+}
+
+.foto_perfil  {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    object-fit: cover;
+}
+
+@media(max-width:950px) {
+    .header label {
+        display: initial;
+    }
+
+    .header {
+        padding: 20px 10%;
+    }
+
+    .header .navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: blueviolet;
+        display: none;
+    }
+
+    .header .navigation ul li {
+        width: 100%;
+    }
+    .header .navigation ul li a {
+        pad: 8px 30px 8px 10%;
+    }
+
+    .header .navigation ul li ul {
+        position: relative;
+        width: 100%;
+        left: 0;
+    }
+    .header .navigation ul li ul li {
+        background: red;
+    }
+    .header .navigation ul li ul li ul {
+        position: relative;
+        width: 100%;
+        left: 0;
+    }
+
+    #toggle:checked ~ .navigation {
+        display: block;
+    }
+}
