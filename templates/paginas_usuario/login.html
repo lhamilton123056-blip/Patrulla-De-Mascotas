@@ -15,6 +15,85 @@
 </head>
 
 <body>
-    
+    {% if error %}
+        <script>
+        Swal.fire({
+            title: '{{ error }}' ,
+            imageUrl: 'https://img.freepik.com/vector-premium/lindo-gato-llorando-ilustracion-icono-vectorial-dibujos-animados_295036-2053.jpg',
+            imageWidth: 180,  
+            imageHeight: 180,
+            customClass: { //le crea una clase al titulo, para cambiar su tamaño de letra, 
+                //ya que la letra que aparecia era muy grande 
+                title: 'custom-title' // le agregamos la clase al titulo 
+            }
+        });
+        </script>
+    {% endif %}
+
+    <a class="btnreg" href="/">Regresar</a>
+
+    <div class="container">
+        <iframe id="spline-iframe" src='https://my.spline.design/untitled-24f97c0e4f019ce4edba657df8488943/' frameborder='0' ></iframe>
+
+        <center>
+            <div class="cont">
+
+                <br><br>
+
+                <div class="titulo">
+                    <h1 class="neon-text">Patrulla De Mascotas</h1>
+                </div>
+                
+                <div class="cos">
+                        <h1 class="neon-text2" >Inicio de sesión</h1><br>
+                    <br>
+                    
+                    <button class="googlein" onclick="signIn()"> <img src="../../static/Iconos/google_icono.png" alt=""> Continuar con Google</button>
+                    <br>
+
+                    <h3 class="neon-text2" >ó</h3>
+                    
+                    <form action="{{ url_for('login') }}" method="post" autocomplete="off">
+
+                        <div class="contenido">
+                            <div>
+                                <br>
+                                <!-- <i class="bi bi-person"></i> -->
+                                <label for="email">Ingresar email</label><br>
+
+                                <i class="bi bi-person"></i><input type="email" name="email" value="{{ email or '' }}"  placeholder="ejemplo@gmail.com" required>
+                            
+                            </div>
+                            <br>
+                            <div>
+                                <br>
+                                <!-- <i class="fa-solid fa-lock"></i>  -->
+                                <label for="contraseña">Contraseña </label><br>
+
+        
+                                <i class="fa-solid fa-lock"></i><input class="pass" id="pass" type="password" name="contraseña" value="{{ contraseña or '' }}" required> <i class="bi bi-eye-slash ojo"></i>
+
+                            </div>
+                            <br><br>
+                        
+                            
+                            <button class="button-75" type="submit"><span class="text">ACEPTAR</span></button>
+
+                        </div>
+                    </form>
+                    
+                    <br>
+
+                    <div>
+                        <p>¿No tiene una cuenta? </p><a class="crear" href="/crear_cuenta">Cree una.</a>
+                    </div>
+                </div>
+           
+            </div>
+            
+        </center>
+    </div> 
+
+    <script src="../../static/js/index.js"></script> 
 </body>
 </html>
