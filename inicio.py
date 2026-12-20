@@ -35,3 +35,16 @@ def no_cache(response):
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "-1"
     return response
+
+# Registro de los blueprints
+app.register_blueprint(forms)
+app.register_blueprint(admin_bp)
+app.register_blueprint(donac)         
+app.register_blueprint(ajustes)
+app.register_blueprint(chats)
+app.register_blueprint(veter)
+app.register_blueprint(inserts)
+app.register_blueprint(estados_inserts)
+
+
+socketio.init_app(app) 
