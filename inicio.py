@@ -17,7 +17,7 @@ from ajustes import ajustes
 from chats import chats
 from extensiones import socketio 
 from veterinarias import veter
-from inserts_vet import inserts
+# from inserts_vet import inserts
 from estados_inserts import estados_inserts
 from datetime import datetime, timedelta
 
@@ -43,7 +43,7 @@ app.register_blueprint(donac)
 app.register_blueprint(ajustes)
 app.register_blueprint(chats)
 app.register_blueprint(veter)
-app.register_blueprint(inserts)
+# app.register_blueprint(inserts)
 app.register_blueprint(estados_inserts)
 
 
