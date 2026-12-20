@@ -6,3 +6,6 @@ import flask
 import pymysql
 from conexion import conectpymy
 estados_inserts = flask.Blueprint('estados_inserts', __name__)
+
+def insertar_estadosvet():
+    estados_data = []
