@@ -20,3 +20,18 @@ from veterinarias import veter
 from inserts_vet import inserts
 from estados_inserts import estados_inserts
 from datetime import datetime, timedelta
+
+app = flask.Flask(__name__)
+app.config["DEBUG"] = True
+app.secret_key = "clave secreta aqui"
+app.config['SECRET_KEY'] = 'clave_secreta_segura'
+app.config['SESSION_COOKIE_HTTPONLY'] = True  # evita acceso a cookies desde javascript
+app.config['SESSION_COOKIE_SECURE'] = True  # requiere https para enviar cookies
+#funcino para liminar el cache y que no se pueda volver a la pagina principal mediante la flecha hacia atras
+
+@app.after_request
+def no_cache(response):
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, post-check=0, pre-check=0, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "-1"
+    return response
