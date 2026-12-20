@@ -11,6 +11,28 @@
 </head>
 
 <body>
-    
+    {% extends "layouts/navegador.html" %}
+    {% block content %}
+    {% if cercorr %}
+
+    <script>
+        Swal.fire({
+            title: '{{ cercorr }}',
+            imageUrl: 'https://static.vecteezy.com/system/resources/thumbnails/042/281/415/small_2x/happy-cartoon-dog-png.png',
+            imageWidth: 180,
+            imageHeight: 180,
+            customClass: { //le crea una clase al titulo, para cambiar su tamaño de letra, 
+                //ya que la letra que aparecia era muy grande 
+                title: 'custom-title' // le agregamos la clase al titulo 
+
+            },
+            confirmButtonText: 'Aceptar'
+
+
+        });
+    </script>
+    {% endif %}  
+
+    {% endblock %}
 </body>
 </html>

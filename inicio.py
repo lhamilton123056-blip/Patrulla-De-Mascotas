@@ -49,6 +49,16 @@ app.register_blueprint(estados_inserts)
 
 socketio.init_app(app) 
 
+
+# Inicio al abrir el proyecto
+@app.route('/')
+def inicio():
+    # id_usuario = session.get('id_usuario')
+    # if 'id_usuario' not in session:
+    #     return redirect(url_for('login'))
+    return render_template("paginas_usuario/inicio.html")
+
+
 # aqui hiba lo del administrador
 # @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      
 #                                                       LOGIN PROGRAMADO
@@ -103,6 +113,24 @@ def login():
 #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 
+
+#  +++++++++++++++++++++++++++++++++++++++++++++ LAYOUT NAVEGADOR  +++++++++++++++++++++++++++++++++++++++++++++
+@app.route('/layout')
+def layout():
+    id_usuario = session.get('id_usuario')#extrae el id del usuario
+    conn = conectpymy()
+    cursor = conn.cursor()
+    cursor.execute('SELECT foto FROM cuenta WHERE id_usuario = %s', (id_usuario,))
+    foto = cursor.fetchone() #busca su foto de perfil por medio del id
+    
+    conn.close()
+    img = 'static/imgs_inicio/imagen_default.png'
+    if foto and foto[0]:  # Verifica que haya foto
+        return send_file(io.BytesIO(foto[0]), mimetype='image/jpeg')  # Cambia el MIME type si es necesario
+    else:
+        return send_file(img)
+    
+    
 # http://127.0.0.1:5500  para ir rápido y solo copiar y pegar xdxd
 if __name__ == "__main__":
     socketio.run(app, host='127.0.0.1', port=5500, debug=True)
