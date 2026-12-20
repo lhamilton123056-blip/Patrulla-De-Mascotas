@@ -162,3 +162,135 @@ body {
         display: block;
     }
 }
+
+/*                                   FOOTER        */
+footer {
+    
+    color: white;
+    background-color: rgb(37, 37, 37);
+    
+}
+
+footer .redes {
+    background-color: rgb(56, 55, 55);
+    display: flex;
+    height: 70px;
+    line-height: 70px;
+    
+}
+footer .redes h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-right: 2%;
+    margin-left: 5%;
+}
+footer .redes ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+footer .redes ul  li {
+    list-style: none;
+    margin-left: 50%;
+}
+footer .redes ul  li a {
+    text-decoration: none;
+    
+}
+footer .redes ul  li a i {
+    color: white;
+    font-size: 20px;   
+    transition: .2s ;
+}
+footer .redes ul  li a:hover > i {
+    color: rgb(186, 192, 241);
+    transition: all 0.3s;
+
+    transform: scale(1.5); 
+}
+
+footer .cont {
+    display: flex;
+    width: 100%;
+}
+footer .cont .fil1,
+footer .cont .fil2 {
+    width: 50%;
+    padding: 20px;
+} 
+
+
+footer .cont .fil1 {
+    display: flex;
+}
+
+footer .cont .fil1 .cr {
+    width: 60%;
+}
+footer .cont .fil1 .mg {
+    width: 40%;
+}
+footer .cont .fil1 .mg img {
+    width: 170px;
+    height: 150px;
+    margin-top: 20%;
+}
+footer .cont .fil1 .cr h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-left: 60%;
+}
+
+footer .cont .fil1  ul li {
+    list-style: none;
+    line-height: 35px;
+    letter-spacing: 1px;
+} 
+
+footer .cont .fil2 h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+}
+footer .cont .fil2 ul li{
+    display: flex;
+    list-style: none;
+    line-height: 30px;
+}
+footer .cont .fil2 ul li a {
+    text-decoration: none;
+    color: rgb(207, 202, 202);
+    letter-spacing: 1.5px;
+    font-size: 15px;
+    padding: 5px;
+}
+footer .cont .fil2 .lis {
+    display: flex;
+}
+footer .cont .fil2 .lis .li1,
+footer .cont .fil2 .lis .li2 {
+    width: 50%;
+}
+footer .cont .fil2 ul li a:hover {
+    text-decoration: underline;
+    color: rgb(150, 214, 240);
+    transition: all 0.3s;
+}
+
+footer .fil3 {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 80px;
+    padding: 15px;
+}
+footer .fil3 a {
+    text-decoration: none;
+    color: rgb(197, 191, 191);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+footer .fil3 a:hover {
+    color: rgb(115, 116, 117);
+    text-decoration: underline;
+}
