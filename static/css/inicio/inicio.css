@@ -175,3 +175,163 @@ body {
     transition: 1.5s ease;
     transition-property: clip-path;
 }
+
+/*----------------------------------------------------media de menu slider-----------------------------*/
+@media (max-width:1040px) {
+    .section {
+        padding: 12px 20px;
+    }  
+    .section .content h1,
+    .section .content.active h1{
+        font-size: 37px;
+        margin-left: 10%;
+    }
+    .section .content p{
+        margin-left: 10%; 
+    }
+    .section .content a{
+        margin-left: 10%; 
+    }
+}
+@media (max-width:865px) {
+ 
+    .rc .con {
+        display: flex;
+        flex-direction: column;
+    }
+    .con .texto {
+        margin-left: 2%;
+        width: 100%;
+    }
+    .con .im {
+        width: 100%;
+    }
+}
+
+/* @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ SOBRE NOSOTROS @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ */
+/*------------------------------------------------Titulo------------------------------------------------------*/
+.sobre-nosotros {
+    overflow: hidden;
+    height: 100%;
+}
+
+.sobre-nosotros .sobre-titulo{
+        background-color: black;
+        display: flex;
+        justify-content: center; 
+        align-items: center;
+        height: 100vh;
+}
+.sobre-nosotros .sobre-titulo iframe {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    height: 120vh;
+    position: absolute;
+    z-index: 0;
+}
+.sobre-nosotros .sobre-titulo h1 {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 10em;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Roboto', sans-serif;
+}
+.sobre-nosotros .esc {
+    width: 100vw;
+    height: 20vh;
+    background-color: black;
+    position: relative;
+    z-index: 5;
+}
+
+
+.obj img{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+    transform: translateX(0), scale(1.35);
+}
+
+.obj section {
+    position: relative;
+    width: 99vw;
+    height: 100vh;
+    padding: 1.5em;
+    overflow: hidden;
+}
+section.outro {
+    background-color: #141414;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 90vh;
+}
+
+.outro h1 {
+    color: white;
+    text-transform: uppercase;
+    font-size: 60px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 0.9;
+}
+
+section.sticky {
+    background-color: #363533;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slides {
+    position: relative;
+    width: 500%;
+    height: 100%;
+    display: flex;
+    will-change: transform;
+    transform: translateX(0);
+}
+
+.slide {
+    position: relative;
+    flex: 1;
+    height: 100%;
+}
+
+.obj .img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.title {
+    position: relative;
+    width: max-content;
+    height: 200px;
+    margin: 1.5em;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 2;
+}
+
+.title h1 {
+    position: relative;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 45px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 0.9;
+    will-change: transform;
+}
