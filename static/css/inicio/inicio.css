@@ -438,6 +438,153 @@ i {
     
 }
 
+/* +++++++++++++++++++++++++++++++++++++++  P R I M E R O S   A U X I L I O S +++++++++++++++++++++++++++++++++*/
+.primeros-auxilios {
+    width: 100%;
+    height: auto;
+    overflow: hidden;   
+    background-color: black;
+}
+
+.primeros-auxilios .tituloprim {
+    width: 100%;
+    background-color: black;
+}
+.primeros-auxilios .tituloprim h1 {
+    font-family: 'Roboto', sans-serif;
+    color: white;
+    font-size: 7.5em;
+    letter-spacing: 0.3em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+.primeros-auxilios .importancia {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.primeros-auxilios .importancia  .contenido {
+    display: flex;
+}
+.primeros-auxilios .importancia  .contenido .fi1,
+.primeros-auxilios .importancia  .contenido .fi2,
+.primeros-auxilios .importancia  .contenido .fi3 {
+    width: calc(100%/3);
+    height: 100vh;
+  
+}
+.primeros-auxilios .importancia  .contenido .fi1 img
+  {
+    width: 100%;
+    height: 50%;
+}
+.primeros-auxilios .importancia  .contenido .fi3 img {
+    width: 90%;
+    height: 50%;
+    background-color: black;
+}
+.primeros-auxilios .importancia  .contenido .fi2 {
+    padding: 20px;
+    color: white;
+    text-align: center;
+}
+.primeros-auxilios .importancia  .contenido .fi2 h1 {
+    font-size: 2.5em;
+    letter-spacing: 0.2em;
+}
+.primeros-auxilios .importancia  .contenido .fi2 p {
+    font-size: 20px;
+}
+
+/*                                              veterinarias                                */
+
+.veterinarias {
+    width: 100%;
+    height: 90vh;
+    overflow: hidden !important;
+     background-color: rgb(29, 29, 29);
+}
+
+.veterinarias .subtitulo {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+
+}
+.veterinarias .subtitulo iframe {
+    width: 100%;
+    height: 101vh;
+}
+.veterinarias .subtitulo .sub {
+    width: 50%;
+    height: 80vh;
+    background-color: rgba(51, 51, 53, 0.808);
+    background: linear-gradient(90deg,rgba(61, 61, 61, 0.678), rgba(32, 32, 32, 0.699),
+     rgba(0, 0, 0, 0.822));
+    position: absolute;
+    right: 0;
+    margin-top: -100vh;
+    padding: 1em;
+    margin-right: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.veterinarias .subtitulo .sub h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2.5em;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.2em;
+    overflow-x: hidden;
+    font-weight: 700;
+    margin-top: 5%;
+}
+.veterinarias .subtitulo .sub .texto {
+    /* background-color: red; */
+    margin: 2%;
+    padding: 20px;
+    font-size: 18px;
+    line-height: 30px;
+    margin-top: 5%;
+    font-family: 'Roboto', sans-serif;
+    text-align: center;
+    color: white;
+}
+.veterinarias .subtitulo .sub .link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.veterinarias .subtitulo .sub .link a {
+    font-family: 'Roboto', sans-serif;
+    width: 40%;
+    background-color: white;
+    border-radius: 35px;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    letter-spacing: 2px;
+    font-size: 16.5px;
+    text-transform: uppercase;
+    overflow: hidden;
+    transition: all 0.5s ;
+    margin-top: 0%;
+}
+.veterinarias .subtitulo .sub .link a:hover {
+    background-color: black;
+    color: white;
+    box-shadow: 0 0 5px 5px rgb(179, 176, 176);
+    transition: all 0.5s ;
+}
+
 
 
 
