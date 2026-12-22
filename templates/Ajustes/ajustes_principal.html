@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajustes | Página principal | Patrulla De Mascotas</title>
+    <link rel="icon" href="../../static/Iconos/logo_blanco.png">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script> 
+    <link rel="stylesheet" href="../../static/css/ajustes/ajustes.css">
+</head>
+<body>
+    {% extends "layouts/navegador.html" %}
+    {% block content %}
+
+    {% if mensaje %}
+        <script>
+        Swal.fire({
+            title: '{{ mensaje }}' ,
+            imageUrl: 'https://images.vexels.com/media/users/3/205282/isolated/preview/1b50d3a4def5a341b6506664ae6821d2-lindo-conejo-feliz-plano-zanahoria.png',
+            imageWidth: 180,  
+            imageHeight: 180,
+            customClass: { //le crea una clase al titulo, para cambiar su tamaño de letra, 
+                //ya que la letra que aparecia era muy grande 
+                title: 'custom-title' // le agregamos la clase al titulo 
+            }
+        });
+        </script>
+    {% endif %}   
+
+    {% endblock %}
+</body>
+</html>
