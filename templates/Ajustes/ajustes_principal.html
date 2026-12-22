@@ -123,6 +123,43 @@
             <a href ="{{ url_for('ajustes.cerrar_sesion') }}" class="btnaj cerrar">Cerrar sesión</a>
             <br>
     </center> 
+
+
+    <script>
+        function mostrarale() {
+            Swal.fire({
+            title: '¿Seguro que quiere eliminar la cuenta?',
+            imageUrl: 'https://img.lovepik.com/free-png/20211211/lovepik-frightened-cat-expression-pack-png-image_401505057_wh1200.png',
+            imageWidth: 180,  
+            imageHeight: 180,
+            customClass: {
+                title: 'custom-title'  // Cambiar tamaño del título
+            },
+            showCancelButton: true,  
+            confirmButtonText: 'Eliminar',  
+            cancelButtonText: 'Cancelar', 
+            reverseButtons: true,
+            focusConfirm: false,  
+            preConfirm: function() {
+                    fetch('/borrar_perfildef')
+                    window.location.href = "/";
+            },
+            preCancel: function() {
+                console.log('Eliminación cancelada');
+            }
+        }).then((result) => {
+            // Comprobar cuál botón fue presionado
+            if (result.isConfirmed) {
+                // Aquí puedes colocar más lógica para confirmar la eliminación si es necesario
+                console.log('Se ha confirmado la eliminación');
+            } else if (result.isDismissed) {
+                // Lógica cuando el usuario cancela
+                console.log('Se ha cancelado la acción');
+            }
+        });
+        }
+        
+    </script>
     {% endblock %}
 </body>
 </html>
