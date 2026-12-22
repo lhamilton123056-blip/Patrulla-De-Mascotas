@@ -91,6 +91,38 @@
                 <span>¿Cómo se maneja mi privacidad?</span>
             </a>
         </div>
+
+
+        <!-- <a href="#" class="btnaj">¿Cómo se maneja mi información?</a>
+        <a href="#" class="btnaj">¿Cómo se maneja mi privacidad?</a> -->
+        <br><br><br><br>
+        <br><br><br><br>
+        
+        <h1 style="text-transform: uppercase; letter-spacing: 5px; font-size:30px;" >Información de mi perfil</h1>
+        
+        <br>
+
+        {% if mend %}
+            <br><br><br>
+
+            <h2 style="color: rgb(158, 15, 58); letter-spacing: 3px;" > {{mend}} </h2>
+            <style>
+                .editar, .borrar, .cerrar, .todossus {
+                    display: none;
+                }
+            </style>
+            <br><br><br>
+        {% endif %}
+
+        <br><br>
+            
+            <a href="{{ url_for('editar_perfil') }}" class="btnaj editar">Editar mi perfil</a><br><br><br>
+            
+            <button onclick="mostrarale()" class="btnajbtn borrar" >Borrar cuenta</button>
+            
+            <a href ="{{ url_for('ajustes.cerrar_sesion') }}" class="btnaj cerrar">Cerrar sesión</a>
+            <br>
+    </center> 
     {% endblock %}
 </body>
 </html>

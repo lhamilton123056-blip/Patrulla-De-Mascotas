@@ -140,7 +140,22 @@ def layout():
 @app.route('/sus_reportes')
 def sus_reportes():
     return render_template("paginas_usuario/sus_reportes.html")
-    
+
+@app.route('/editar_perfil')
+def editar_perfil():
+    id_usuario = session.get('id_usuario')
+    if not id_usuario:
+        return redirect(url_for('login'))  # O la página que desees para redirigir al usuario
+
+
+    conn = conectpymy()
+    cursor = conn.cursor()
+    cursor.execute('''SELECT id_usuario, nombre FROM cuenta WHERE id_usuario = %s''', (id_usuario,))
+    dato  = cursor.fetchone()
+    conn.close()
+    if dato is None:
+        return "Usuario no encontrado", 404 
+    return render_template('paginas_usuario/editar_perfil.html', com=dato)
 # http://127.0.0.1:5500  para ir rápido y solo copiar y pegar xdxd
 if __name__ == "__main__":
     socketio.run(app, host='127.0.0.1', port=5500, debug=True)
