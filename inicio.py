@@ -131,6 +131,16 @@ def layout():
         return send_file(img)
     
     
+    
+    
+    
+    
+    
+    
+@app.route('/sus_reportes')
+def sus_reportes():
+    return render_template("paginas_usuario/sus_reportes.html")
+    
 # http://127.0.0.1:5500  para ir rápido y solo copiar y pegar xdxd
 if __name__ == "__main__":
     socketio.run(app, host='127.0.0.1', port=5500, debug=True)

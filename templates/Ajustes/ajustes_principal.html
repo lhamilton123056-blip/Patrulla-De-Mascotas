@@ -27,6 +27,70 @@
         </script>
     {% endif %}   
 
+
+    <div class="titulo">
+        <div class="cont">
+            <div class="txt">
+                <h1>Ajustes de la cuenta</h1>
+
+            </div>
+            <div class="imf">
+                <iframe src="https://my.spline.design/untitled-96d72fddf5ae0a68244d04ba8a6832ad/" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <br> <br>
+
+    <center>
+
+        <div class="info-reports">
+            <h1>Información de mis reportes</h1>
+        </div>
+        {% if mend %}
+
+        <br><br><br>
+            <h2 style="color: rgb(158, 15, 58); letter-spacing: 3px;" > {{mend}} </h2>
+            <br><br>
+            <a class="linkin"  style="font-size: 20px; letter-spacing: 4px; text-transform: uppercase;"  href="{{ url_for('login') }}">Iniciar sesión</a>
+            <br><br><br><br>
+        
+            {% endif %}
+            <br>
+            <a href="{{ url_for('sus_reportes') }}" class="btnaj todossus">Todos mis reportes</a>
+            <br><br><br>
+
+        <h1>Mi privacidad</h1>
+
+        <br><br><br><br>
+
+        <div class="botones">
+            <a href="http://marcel-pirnay.be/" class="btn">
+                <svg width="280" height="60">
+                    <defs>
+                        <linearGradient id="grad1">
+                            <stop offset="0%" stop-color="#FF8282"/>
+                            <stop offset="100%" stop-color="#E178ED"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="4" y="4" rx="25" fill="none" stroke="url(#grad1)" width="272" height="52" stroke-width="4"></rect>
+                </svg>
+                <span>¿Cómo se maneja mi información?</span>
+            </a>
+        
+            <a href="http://marcel-pirnay.be/" class="btn">
+                <svg width="280" height="60">
+                    <defs>
+                        <linearGradient id="grad1">
+                            <stop offset="0%" stop-color="#FF8282"/>
+                            <stop offset="100%" stop-color="#E178ED"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="4" y="4" rx="25" fill="none" stroke="url(#grad1)" width="272" height="52" stroke-width="4"></rect>
+                </svg>
+                <span>¿Cómo se maneja mi privacidad?</span>
+            </a>
+        </div>
     {% endblock %}
 </body>
 </html>
