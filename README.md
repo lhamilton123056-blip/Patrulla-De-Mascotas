@@ -33,11 +33,3 @@
 <p align="center">
   <i>Every animal deserves a loving home.</i>
 </p>
-
-
-
-
-
-<p align="center">
-  <i>Every animal deserves a loving home.</i>
-</p>
