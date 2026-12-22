@@ -77,3 +77,53 @@ html {
         background-position: 2000px 0;
     }
 }
+
+iframe {
+    position: relative;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 10;
+}
+.cont {
+    position: absolute !important; 
+    top: 0;
+    right: 0;
+    background-color: rgb(0, 0, 0);
+    min-width: 45%;
+    min-height: 100vh;
+    z-index: 100;
+    /* margin-left: 54%; */
+    
+}
+
+.cont .cos {
+    position: relative;
+    margin-top: 10%;
+}
+
+
+
+.cont .cos .googlein {
+    color: white;
+    border-style: none;
+    background-color: rgb(37, 36, 36);
+    padding: 8px;
+    border-radius: 22px;
+    width: 55%;
+    letter-spacing: 1.5px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    font-size: 15px;
+    transition: all 0.5s;
+}
+.cont .cos .googlein img{
+    width: 15px;
+    height:15px;  
+    margin-right: 12px;  
+}
+.cont .cos .googlein:hover {
+    box-shadow: 2px 2px 4px rgba(40, 89, 112, 0.8), 
+    -2px -2px 4px rgba(116, 54, 100, 0.8);
+    transition: all 0.5s;
+}
