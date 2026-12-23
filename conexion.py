@@ -93,7 +93,14 @@ class conexion:
             print()
             return -1
     # def crear_tablas(self):
-    def detectar_Instruccion():
+    def detectar_Instruccion(self, query):
+        query = query.lower()
+        SinEspacios = query.replace(" ","")
+        c = 0
+        for inst in self.instrucciones:
+            if((SinEspacios.split(inst))[0]==""):
+                return c
+            c+=1
     
     
     # def inserts():
