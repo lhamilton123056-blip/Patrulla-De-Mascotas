@@ -28,17 +28,57 @@ class conexion:
         except:
             # print("conexion 2")
             self.conn = pymysql.connect(host = 'localhost', user = 'root', password="")
-    def conectarDB():
+    def conectarDB(self, extension):
+        use = "use "+self.db+extension
+        if self.execute_query(use) == -1: # no existe la db o fallo la conexion
+            self.crear_DB(extension)
+        else: # existe la db
+            query = f"SELECT count(*) FROM information_schema.columns WHERE table_schema = '{self.db+extension}' AND table_name = 'cuenta';"
+            self.execute_query(query)
+            result1 = self.getFetch()[0][0]
+            
+            query = f"SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '{self.db+extension}';"
+            self.execute_query(query)
+            result2 = self.getFetch()[0][0]
+            
+            if(result1 == self.n_cols and result2 == self.n_tab):
+                # la db coincide con el numero de tablas y columnas de la tabla cuenta
+                query = "select count(*) from cuenta where id_usuario and nombre and edad and tel_us and pais and estado and email and fecha_creacion"
+                resu = self.execute_query(query)
+                print("_____>", resu)
+                if(resu !=1):
+                    # print("Es la DB correcta\n")
+                    return None
+                
+                # print("\nPUNTO 1")
+                self.execute_query(f"drop schema {self.db}")
+                self.crear_DB(extension)
+                return None
+            if extension=="":
+                #es el primer fallo
+                self.conectarDB("1")
+            else:
+                #van varias veces en las que la BD se intenta conectar
+                self.conectarDB(str(int(extension)+1))
+            
+        
+    def getFetch(self):
+        return self.fetch
+        
+    def crear_DB(self, extension):
+        self.execute_query(f"create schema {self.db+extension}")
+        self.execute_query(f"use {self.db+extension}")
+        self.crear_tablas()        
         
         
     # def execute_query(self, query):
+    # def crear_tablas(self):
+    
+    
     # def detectar_Instruccion():
     # def inserts():
-    # def crear_tablas(self):
     # def GetUser():
     # def getRegistro():
-    # def crear_DB():
-    # def getFetch():
     # def reiniciarContatorAuto(self):
     # def close(self):
     
