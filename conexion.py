@@ -71,11 +71,31 @@ class conexion:
         self.crear_tablas()        
         
         
-    # def execute_query(self, query):
+    def execute_query(self, query):
+        try:
+            print(query)
+            self.cursor.execute(query) #ejecuta la consulta
+            
+            c = self.detectar_Instruccion(query)
+            print("___Consulta exitosa")
+            
+            if c==1 or c==3 or c==4:
+                # insert, update
+                self.conn.commit()
+            elif c==2:    
+                #select
+                self.fetch = self.cursor.fetchall()
+                return self.fetch
+            return 1
+            
+        except Exception:
+            print("_________________> Fallo la consulta")
+            print()
+            return -1
     # def crear_tablas(self):
+    def detectar_Instruccion():
     
     
-    # def detectar_Instruccion():
     # def inserts():
     # def GetUser():
     # def getRegistro():
