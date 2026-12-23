@@ -1,5 +1,6 @@
 import pymysql
-
+import os
+from dotenv import load_dotenv
 db = "patrulla"
 
 class conexion:
@@ -12,8 +13,24 @@ class conexion:
     
     instrucciones = ["use", "insert", "select", "update", "delete"]
     
-    # def _init_(self, database, num_columns, num_tablas):
-    # def ConexionSQL(self):
+    def _init_(self, database, num_columns, num_tablas):
+        self.ConexionSQL()
+        self.n_tab = num_tablas
+        self.db = database
+        self.n_cols = num_columns
+        self.cursor = self.conn.cursor()
+        self.conectarDB("")
+    def ConexionSQL(self):
+        try:
+            # print("conexion 1")
+            self.conn = pymysql.connect(host = 'localhost', 
+                        user = os.getenv("DB_USER"), password=os.getenv("DB_PASSWORD"))
+        except:
+            # print("conexion 2")
+            self.conn = pymysql.connect(host = 'localhost', user = 'root', password="")
+    def conectarDB():
+        
+        
     # def execute_query(self, query):
     # def detectar_Instruccion():
     # def inserts():
@@ -21,18 +38,17 @@ class conexion:
     # def GetUser():
     # def getRegistro():
     # def crear_DB():
-    # def conectarDB():
     # def getFetch():
     # def reiniciarContatorAuto(self):
     # def close(self):
     
 
 
-def conectpymy():
-    mypys = pymysql.connect(
-        host = 'localhost',
-        user = 'root',
-        passwd = '',
-        db = 'patrulla'
-    )
-    return mypys
+# def conectpymy():
+#     mypys = pymysql.connect(
+#         host = 'localhost',
+#         user = 'root',
+#         passwd = '',
+#         db = 'patrulla'
+#     )
+#     return mypys
