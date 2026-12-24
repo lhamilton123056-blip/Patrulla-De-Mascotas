@@ -125,17 +125,22 @@ class conexion:
                 "desc_ad varchar (150),foto_ad blob,id_de_us int, "
                 "fecha_creacion timestamp default current_timestamp);",
                 
-            "table D_fisicas(id_dF int primary key auto_increment, "
+            "D_fisicas(id_dF int primary key auto_increment, "
                 "nombre_dF varchar (60), cosas_dF varchar (120), "
                 "razon_dF varchar (120),lugar_dF varchar(180), fecha_dF date, "
                 "fecha2_dF date,horario_dF varchar(80),correo_dF varchar (120), "
                 "estado_dF varchar(30), tel_dF varchar (10));",
                 
-            "table D_apadri(id_dAPA int primary key auto_increment,"
+            "D_apadri(id_dAPA int primary key auto_increment,"
                 "nombre_dAPA varchar (60), cosas_dAPA varchar (120), "
                 "razon_dAPA varchar (120),datos_dAPA varchar(180), "
                 "correo_dAPA varchar (120),estado_dAPA varchar(30), "
-                "tel_dAPA varchar(10));"    
+                "tel_dAPA varchar(10));",
+                
+            "D_m_comu(id_dMON int primary key auto_increment, "
+                "nombre_dMON varchar (60), razon_dMON varchar (120), "
+                "correo_dMON varchar (120),estado_dMON varchar(30), "
+                "tel_dMON varchar(10));"    
             
             ),
             
