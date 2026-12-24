@@ -129,7 +129,13 @@ class conexion:
                 "nombre_dF varchar (60), cosas_dF varchar (120), "
                 "razon_dF varchar (120),lugar_dF varchar(180), fecha_dF date, "
                 "fecha2_dF date,horario_dF varchar(80),correo_dF varchar (120), "
-                "estado_dF varchar(30), tel_dF varchar (10));"    
+                "estado_dF varchar(30), tel_dF varchar (10));",
+                
+            "table D_apadri(id_dAPA int primary key auto_increment,"
+                "nombre_dAPA varchar (60), cosas_dAPA varchar (120), "
+                "razon_dAPA varchar (120),datos_dAPA varchar(180), "
+                "correo_dAPA varchar (120),estado_dAPA varchar(30), "
+                "tel_dAPA varchar(10));"    
             
             ),
             
