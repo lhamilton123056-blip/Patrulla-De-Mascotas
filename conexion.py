@@ -103,7 +103,7 @@ class conexion:
                 "(40) unique not null, contraseña varchar(255),  "
                 "foto MEDIUMBLOB,  fecha_creacion timestamp default current_timestamp);",
             
-            "table B_ma_perdida( id_perdidas int primary key auto_increment, "
+            "B_ma_perdida( id_perdidas int primary key auto_increment, "
                 " nombre_due varchar (60), direccion_due varchar (120), "
                 "telefono_due varchar (10), correo_due varchar (40), "
                 " nombre_masc varchar (30), tip_masc varchar (20), "
@@ -113,7 +113,17 @@ class conexion:
                 "estado_per varchar (30),lugar_masc varchar (80), "
                 "hora_masc time,cir_masc varchar (150),foto_masc blob, "
                 "id_us_env int,collar_per varchar (60), "
-                "fecha_creacion_per  timestamp default current_timestamp);"    
+                "fecha_creacion_per  timestamp default current_timestamp);",
+                
+            "FormMascAdop(id_adop int primary key auto_increment, "
+                "nombre_ad varchar (60), direccion_ad varchar (120), "
+                "2estado_ad varchar (30), telefono_ad varchar (10), "
+                "correo_ad varchar (40), nombre_mad varchar (30), "
+                "tip_ad varchar (20), raza_ad varchar (30), edad_ad int, "
+                "alto_ad varchar(25),longitud_ad varchar (25), "
+                "color_ad varchar (25),sexo_ad varchar (15), "
+                "desc_ad varchar (150),foto_ad blob,id_de_us int, "
+                "fecha_creacion timestamp default current_timestamp"    
             
             ),
             
