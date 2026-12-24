@@ -146,8 +146,18 @@ class conexion:
             "D_m_volun(id_dMONV int primary key auto_increment, "
                 "nombre_dMONV varchar (60), razon_dMONV varchar (120), "
                 "correo_dMONV varchar (120),estado_dMONV varchar(30), "
-                "tel_dMONV varchar(10));"    
+                "tel_dMONV varchar(10));"
+                
+            #Chats
+            "mensajes_privados(remitente varchar(40), "
+                "destinatario varchar(40),mensaje TEXT, "
+                "timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP);"    
             
+            #Countries for veterinarias
+            "Estados_vete (id_est int primary key auto_increment, "
+                "pais varchar(60),estado varchar(60), "
+                "latitud decimal(12, 7),longitud decimal(12, 7), "
+                "zoom int);"
             ),
             
             (
