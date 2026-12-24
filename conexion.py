@@ -146,18 +146,32 @@ class conexion:
             "D_m_volun(id_dMONV int primary key auto_increment, "
                 "nombre_dMONV varchar (60), razon_dMONV varchar (120), "
                 "correo_dMONV varchar (120),estado_dMONV varchar(30), "
-                "tel_dMONV varchar(10));"
+                "tel_dMONV varchar(10));",
                 
             #Chats
             "mensajes_privados(remitente varchar(40), "
                 "destinatario varchar(40),mensaje TEXT, "
-                "timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP);"    
+                "timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",    
             
             #Countries for veterinarias
             "Estados_vete (id_est int primary key auto_increment, "
                 "pais varchar(60),estado varchar(60), "
                 "latitud decimal(12, 7),longitud decimal(12, 7), "
-                "zoom int);"
+                "zoom int);",
+            
+            "veterinarias(id_veterinaria int primary key auto_increment, "
+                "pais varchar(60),estado varchar(60),nombre_vet varchar(100),"
+                "referencia varchar (250),"
+                
+                "lunes varchar(40),martes varchar(40),miercoles varchar(40),"
+                "jueves varchar (40),viernes varchar(40),sabado varchar(40),"
+                "domingo varchar(40), "
+                
+                "calle_avenida  varchar(60),numero_calle  int, "
+                "telefono varchar(40),colonia   varchar(80), "
+                "codigo_postal varchar(20),latitud decimal(12, 7), "
+                "longitud decimal(12, 7),imagen1 varchar(200), "
+                "imagen2 varchar(200),imagen3 varchar(200));"   
             ),
             
             (
