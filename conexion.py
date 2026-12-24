@@ -1,6 +1,8 @@
 import pymysql
 import os
 from dotenv import load_dotenv
+
+load_dotenv()
 db = "patrulla"
 
 class conexion:
@@ -13,7 +15,7 @@ class conexion:
     
     instrucciones = ["use", "insert", "select", "update", "delete"]
     
-    def _init_(self, database, num_columns, num_tablas):
+    def __init__(self, database, num_columns, num_tablas):
         self.ConexionSQL()
         self.n_tab = num_tablas
         self.db = database
@@ -117,7 +119,7 @@ class conexion:
                 
             "FormMascAdop(id_adop int primary key auto_increment, "
                 "nombre_ad varchar (60), direccion_ad varchar (120), "
-                "2estado_ad varchar (30), telefono_ad varchar (10), "
+                "estado_ad varchar (30), telefono_ad varchar (10), "
                 "correo_ad varchar (40), nombre_mad varchar (30), "
                 "tip_ad varchar (20), raza_ad varchar (30), edad_ad int, "
                 "alto_ad varchar(25),longitud_ad varchar (25), "
@@ -179,8 +181,13 @@ class conexion:
                 ' "México", "Aguascalientes" , "AdministradorPDM@gmail.com",'
                 ' "adminpdm151020245" , null , null );'    
             )
-            
         )
+        
+        for c in range(0,2):
+            for query in queries[c]:
+                self.execute_query(self.instrucciones[c] + " " + query)
+        self.execute_query("set sql_safe_updates=0")
+        # self.inserts()
         
     def detectar_Instruccion(self, query):
         query = query.lower()
@@ -192,7 +199,8 @@ class conexion:
             c+=1
     
     
-    # def inserts():
+    # def inserts(self):
+        
     # def GetUser():
     # def getRegistro():
     # def reiniciarContatorAuto(self):
