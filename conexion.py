@@ -93,15 +93,22 @@ class conexion:
             print()
             return -1
     def crear_tablas(self):
-        self.instrucciones = ("CREATE TABLE")
+        self.instrucciones = ("CREATE TABLE", "INSERT INTO")
         queries = (
+            
+            (
             "cuenta(id_usuario int primary key auto_increment, "
             "nombre varchar (40) ,edad int ,tel_us varchar(10), "
             "pais varchar (50),estado varchar(50), email varchar "
             "(40) unique not null, contraseña varchar(255),  "
             "foto MEDIUMBLOB,  fecha_creacion timestamp default current_timestamp);"    
-        
-        
+            ),
+            
+            (
+            'cuenta values("1", "Administrador" , null ,null , '
+            ' "México", "Aguascalientes" , "AdministradorPDM@gmail.com",'
+            ' "adminpdm151020245" , null , null );'    
+            )
         )
         
     def detectar_Instruccion(self, query):
