@@ -125,6 +125,7 @@ class conexion:
                 "desc_ad varchar (150),foto_ad blob,id_de_us int, "
                 "fecha_creacion timestamp default current_timestamp);",
                 
+            #Donations
             "D_fisicas(id_dF int primary key auto_increment, "
                 "nombre_dF varchar (60), cosas_dF varchar (120), "
                 "razon_dF varchar (120),lugar_dF varchar(180), fecha_dF date, "
@@ -140,7 +141,12 @@ class conexion:
             "D_m_comu(id_dMON int primary key auto_increment, "
                 "nombre_dMON varchar (60), razon_dMON varchar (120), "
                 "correo_dMON varchar (120),estado_dMON varchar(30), "
-                "tel_dMON varchar(10));"    
+                "tel_dMON varchar(10));",
+                
+            "D_m_volun(id_dMONV int primary key auto_increment, "
+                "nombre_dMONV varchar (60), razon_dMONV varchar (120), "
+                "correo_dMONV varchar (120),estado_dMONV varchar(30), "
+                "tel_dMONV varchar(10));"    
             
             ),
             
