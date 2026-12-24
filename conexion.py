@@ -5,6 +5,18 @@ from dotenv import load_dotenv
 load_dotenv()
 db = "patrulla"
 
+def inicializar_bd():
+    db = conexion("patrulla", 10, 10)
+    db.conn.close()
+
+def conectpymy():
+    return pymysql.connect(
+        host = "localhost",
+        user = os.getenv("DB_USER"),
+        password = os.getenv("DB_PASSWORD"),
+        database = "patrulla"
+    )
+
 class conexion:
     conn = None # Guarda la conexion con mysql
     cursor = None # permite ejecutar consultas SQL
@@ -68,22 +80,27 @@ class conexion:
 
         tablas_esperadas = {
             "cuenta",
-            "B_ma_perdida",
-            "FormMascAdop",
-            "D_fisicas",
-            "D_apadri",
-            "D_m_comu",
-            "D_m_volun",
+            "b_ma_perdida",
+            "formmascadop",
+            "d_fisicas",
+            "d_apadri",
+            "d_m_comu",
+            "d_m_volun",
             "mensajes_privados",
-            "Estados_vete",
+            "estados_vete",
             "veterinarias"
         }
         if tablas_existentes == tablas_esperadas:
             print("La BD es correcta")
+
         else:
             print("Las tablas no coinciden")
         
-        
+            print("Tablas existentes:", tablas_existentes)
+            print("Tablas esperadas:", tablas_esperadas)
+
+            print("Faltantes:", tablas_esperadas - tablas_existentes)
+            print("Adicionales:", tablas_existentes - tablas_esperadas)        
     def getFetch(self):
         return self.fetch
         

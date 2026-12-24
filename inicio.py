@@ -6,7 +6,7 @@ import io
 import pdfkit
 import jinja2
 from pathlib import Path
-from conexion import conectpymy
+from conexion import conectpymy, inicializar_bd
 import gevent
 import os
 
@@ -21,7 +21,11 @@ from inserts_vet import inserts
 from estados_inserts import estados_inserts
 from datetime import datetime, timedelta
 
+
 app = flask.Flask(__name__)
+
+inicializar_bd()
+
 app.config["DEBUG"] = True
 app.secret_key = "clave secreta aqui"
 app.config['SECRET_KEY'] = 'clave_secreta_segura'
