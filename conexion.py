@@ -98,17 +98,31 @@ class conexion:
             
             (
             "cuenta(id_usuario int primary key auto_increment, "
-            "nombre varchar (40) ,edad int ,tel_us varchar(10), "
-            "pais varchar (50),estado varchar(50), email varchar "
-            "(40) unique not null, contraseña varchar(255),  "
-            "foto MEDIUMBLOB,  fecha_creacion timestamp default current_timestamp);"    
+                "nombre varchar (40) ,edad int ,tel_us varchar(10), "
+                "pais varchar (50),estado varchar(50), email varchar "
+                "(40) unique not null, contraseña varchar(255),  "
+                "foto MEDIUMBLOB,  fecha_creacion timestamp default current_timestamp);",
+            
+            "table B_ma_perdida( id_perdidas int primary key auto_increment, "
+                " nombre_due varchar (60), direccion_due varchar (120), "
+                "telefono_due varchar (10), correo_due varchar (40), "
+                " nombre_masc varchar (30), tip_masc varchar (20), "
+                "raza_masc varchar (30), edad_masc int,alto_masc varchar (25), "
+                "longitud_masc varchar (25),color_masc varchar (25), "
+                "sexo_masc varchar (15),desc_masc varchar (150),fecha_per date, "
+                "estado_per varchar (30),lugar_masc varchar (80), "
+                "hora_masc time,cir_masc varchar (150),foto_masc blob, "
+                "id_us_env int,collar_per varchar (60), "
+                "fecha_creacion_per  timestamp default current_timestamp);"    
+            
             ),
             
             (
             'cuenta values("1", "Administrador" , null ,null , '
-            ' "México", "Aguascalientes" , "AdministradorPDM@gmail.com",'
-            ' "adminpdm151020245" , null , null );'    
+                ' "México", "Aguascalientes" , "AdministradorPDM@gmail.com",'
+                ' "adminpdm151020245" , null , null );'    
             )
+            
         )
         
     def detectar_Instruccion(self, query):
