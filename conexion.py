@@ -123,7 +123,13 @@ class conexion:
                 "alto_ad varchar(25),longitud_ad varchar (25), "
                 "color_ad varchar (25),sexo_ad varchar (15), "
                 "desc_ad varchar (150),foto_ad blob,id_de_us int, "
-                "fecha_creacion timestamp default current_timestamp"    
+                "fecha_creacion timestamp default current_timestamp);",
+                
+            "table D_fisicas(id_dF int primary key auto_increment, "
+                "nombre_dF varchar (60), cosas_dF varchar (120), "
+                "razon_dF varchar (120),lugar_dF varchar(180), fecha_dF date, "
+                "fecha2_dF date,horario_dF varchar(80),correo_dF varchar (120), "
+                "estado_dF varchar(30), tel_dF varchar (10));"    
             
             ),
             
