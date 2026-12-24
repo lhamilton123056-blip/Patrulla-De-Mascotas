@@ -92,7 +92,18 @@ class conexion:
             print("_________________> Fallo la consulta")
             print()
             return -1
-    # def crear_tablas(self):
+    def crear_tablas(self):
+        self.instrucciones = ("CREATE TABLE")
+        queries = (
+            "cuenta(id_usuario int primary key auto_increment, "
+            "nombre varchar (40) ,edad int ,tel_us varchar(10), "
+            "pais varchar (50),estado varchar(50), email varchar "
+            "(40) unique not null, contraseña varchar(255),  "
+            "foto MEDIUMBLOB,  fecha_creacion timestamp default current_timestamp);"    
+        
+        
+        )
+        
     def detectar_Instruccion(self, query):
         query = query.lower()
         SinEspacios = query.replace(" ","")
