@@ -76,24 +76,26 @@ class conexion:
     def execute_query(self, query):
         try:
             print(query)
-            self.cursor.execute(query) #ejecuta la consulta
-            
-            c = self.detectar_Instruccion(query)
+
+            self.cursor.execute(query)
+
             print("___Consulta exitosa")
-            
-            if c==1 or c==3 or c==4:
-                # insert, update
-                self.conn.commit()
-            elif c==2:    
-                #select
+
+            # Si la consulta devuelve resultados
+            if self.cursor.description is not None:
                 self.fetch = self.cursor.fetchall()
                 return self.fetch
+
+            # Si no devuelve resultados
+            self.conn.commit()
             return 1
-            
-        except Exception:
+
+        except Exception as e:
             print("_________________> Fallo la consulta")
-            print()
+            print(e)
             return -1
+        
+        
     def crear_tablas(self):
         self.instrucciones = ("CREATE TABLE", "INSERT INTO")
         queries = (
