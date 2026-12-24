@@ -30,39 +30,59 @@ class conexion:
         except:
             # print("conexion 2")
             self.conn = pymysql.connect(host = 'localhost', user = 'root', password="")
+            
+            
     def conectarDB(self, extension):
-        use = "use "+self.db+extension
-        if self.execute_query(use) == -1: # no existe la db o fallo la conexion
-            self.crear_DB(extension)
-        else: # existe la db
-            query = f"SELECT count(*) FROM information_schema.columns WHERE table_schema = '{self.db+extension}' AND table_name = 'cuenta';"
-            self.execute_query(query)
-            result1 = self.getFetch()[0][0]
-            
-            query = f"SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = '{self.db+extension}';"
-            self.execute_query(query)
-            result2 = self.getFetch()[0][0]
-            
-            if(result1 == self.n_cols and result2 == self.n_tab):
-                # la db coincide con el numero de tablas y columnas de la tabla cuenta
-                query = "select count(*) from cuenta where id_usuario and nombre and edad and tel_us and pais and estado and email and fecha_creacion"
-                resu = self.execute_query(query)
-                print("_____>", resu)
-                if(resu !=1):
-                    # print("Es la DB correcta\n")
-                    return None
-                
-                # print("\nPUNTO 1")
-                self.execute_query(f"drop schema {self.db}")
-                self.crear_DB(extension)
-                return None
-            if extension=="":
-                #es el primer fallo
-                self.conectarDB("1")
-            else:
-                #van varias veces en las que la BD se intenta conectar
-                self.conectarDB(str(int(extension)+1))
-            
+        nombre_db = self.db + extension
+        query =(
+            "SELECT schema_name "
+            "FROM information_schema.schemata "
+            f"WHERE schema_name = '{nombre_db}'"
+        )
+        self.execute_query(query)
+        existe_db = len(self.getFetch()) > 0
+
+        if not existe_db:
+            self.execute_query(
+                f"CREATE DATABASE IF NOT EXISTS {nombre_db}"
+            )
+
+            self.execute_query(f"USE {nombre_db}")
+            self.crear_tablas()
+
+            print("Base de datos creada correctamente")
+            return
+
+        self.execute_query(f"USE {nombre_db}")
+
+        query = (
+            "SELECT table_name FROM information_schema.tables "
+            f"WHERE table_schema = '{nombre_db}'"
+        )
+
+        self.execute_query(query)
+
+        tablas_existentes = {
+            fila[0] for fila in self.getFetch()
+        }
+
+        tablas_esperadas = {
+            "cuenta",
+            "B_ma_perdida",
+            "FormMascAdop",
+            "D_fisicas",
+            "D_apadri",
+            "D_m_comu",
+            "D_m_volun",
+            "mensajes_privados",
+            "Estados_vete",
+            "veterinarias"
+        }
+        if tablas_existentes == tablas_esperadas:
+            print("La BD es correcta")
+        else:
+            print("Las tablas no coinciden")
+        
         
     def getFetch(self):
         return self.fetch
@@ -97,7 +117,7 @@ class conexion:
         
         
     def crear_tablas(self):
-        self.instrucciones = ("CREATE TABLE", "INSERT INTO")
+        instrucciones_creacion = ("CREATE TABLE", "INSERT INTO")
         queries = (
             
             (
@@ -187,7 +207,7 @@ class conexion:
         
         for c in range(0,2):
             for query in queries[c]:
-                self.execute_query(self.instrucciones[c] + " " + query)
+                self.execute_query(instrucciones_creacion[c] + " " + query)
         self.execute_query("set sql_safe_updates=0")
         # self.inserts()
         
