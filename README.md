@@ -30,6 +30,12 @@
 
 <br clear="right">
 
+# Contributors
+- Paulett Ochoa Hernández
+- José Leonardo Olivares Aranda
+- Fabian Trejo Garcia
+
 <p align="center">
   <i>Every animal deserves a loving home.</i>
 </p>
+
