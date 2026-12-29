@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="READ_img_and_vid/PORTADA_P.gif"
+  <img src="READ_img_and_vid/PORTADA.gif"
        alt="Patrulla_de_mascotas"
        width="100%">
 </p>
