@@ -7,3 +7,5 @@ pip install reportlab
 pip install flask_bcrypt
 pip install pymysql
 pip install flask   (este creo que no es obligatorio, pero para subirlo a pythonanywhere lo ocupe)
+
+pip install pymysql python-dotenv
